@@ -23,16 +23,22 @@ holds.
 
 - A build of another project with our unmerged pull requests is never packaged
   under the name of that project's formula. It is a versioned formula,
-  `<name>@<version>-pr<N>.pr<M>.<n>`, such as `ltex-ls-plus@19.0.1-pr233.pr234.1`:
-  the upstream version it builds toward, each pull request it carries, in
-  order, then a build number that starts at 1, as `regulad/opentofu-registry`
-  names its versions (`0.118.0-pr3204.pr3207.pr3209.1`).
+  `<name>@<version>-pr<N>.pr<M>`, such as `ltex-ls-plus@19.0.1-pr233.pr234`: the
+  upstream version it builds toward, then each pull request it carries, in
+  order.
 - The part after `@` starts with a digit. Homebrew names a formula's class by
   turning `@` into `AT` only before a digit (`Formulary.class_s`), so
-  `ltex-ls-plus@pr233.pr234.1` would need a class named
-  `LtexLsPlus@pr233Pr2341`, which Ruby can't define.
-- It builds from a pinned commit of the fork's `combo/<N>-<M>` branch, or of the
-  pull request's own branch when it carries only one, and it `conflicts_with`
-  the upstream formula.
+  `ltex-ls-plus@pr233.pr234` would need a class named `LtexLsPlus@pr233Pr234`,
+  which Ruby can't define.
+- It installs a Maven snapshot that a Jenkins job (`regulad/jobs`) builds from
+  the fork's `combo/<N>-<M>` branch, or from the pull request's own branch when
+  it carries only one, and deploys to Nexus's `maven-snapshots` under the
+  project's own coordinates, as `<version>-pr<N>.pr<M>-SNAPSHOT`. The formula
+  pins one snapshot, by its timestamped version and its hash, so a rebuild of
+  the same pull requests is an ordinary upgrade of the same formula. Unlike
+  `regulad/opentofu-registry`'s versions, such as
+  `0.118.0-pr3204.pr3207.pr3209.1`, the name carries no build number: the
+  snapshot's timestamp takes its place.
+- It `conflicts_with` the upstream formula.
 - Once upstream has released every pull request a versioned formula carries,
   the formula goes.
