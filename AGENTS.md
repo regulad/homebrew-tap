@@ -39,6 +39,12 @@ holds.
   `regulad/opentofu-registry`'s versions, such as
   `0.118.0-pr3204.pr3207.pr3209.1`, the name carries no build number: the
   snapshot's timestamp takes its place.
-- It `conflicts_with` the upstream formula.
+- It is `keg_only :versioned_formula`, as Homebrew's own versioned formulae
+  are, since its commands are the upstream formula's. `brew style` refuses
+  `conflicts_with` in a versioned formula (`FormulaAudit/Conflicts`). Being
+  keg-only, it can be installed beside the upstream formula, and isn't linked
+  into Homebrew's prefix until `brew link --force` links it, which a later
+  `brew upgrade` keeps. `regulad/dotfiles` uninstalls the upstream formula and
+  links this one.
 - Once upstream has released every pull request a versioned formula carries,
   the formula goes.

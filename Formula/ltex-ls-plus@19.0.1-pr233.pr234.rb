@@ -22,9 +22,10 @@ class LtexLsPlusAT1901Pr233Pr234 < Formula
     end
   end
 
-  depends_on "openjdk"
+  # Its commands are homebrew-core's ltex-ls-plus's (AGENTS.md).
+  keg_only :versioned_formula
 
-  conflicts_with "ltex-ls-plus", because: "both install `ltex-ls-plus` and `ltex-cli-plus`"
+  depends_on "openjdk"
 
   def install
     rm Dir["bin/*.bat"]
