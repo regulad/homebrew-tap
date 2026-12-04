@@ -25,20 +25,29 @@ holds.
   under the name of that project's formula. It is a versioned formula,
   `<name>@<version>-pr<N>.pr<M>`, such as `ltex-ls-plus@19.0.1-pr233.pr234`: the
   upstream version it builds toward, then each pull request it carries, in
-  order.
+  order. A change that has no pull request yet goes by its branch's name
+  until it has one, as in `codebook-lsp@0.4.1-pr154.project-relative`.
 - The part after `@` starts with a digit. Homebrew names a formula's class by
   turning `@` into `AT` only before a digit (`Formulary.class_s`), so
   `ltex-ls-plus@pr233.pr234` would need a class named `LtexLsPlus@pr233Pr234`,
   which Ruby can't define.
-- It installs a Maven snapshot that a Jenkins job (`regulad/jobs`) builds from
-  the fork's `combo/<N>-<M>` branch, or from the pull request's own branch when
-  it carries only one, and deploys to Nexus's `maven-snapshots` under the
-  project's own coordinates, as `<version>-pr<N>.pr<M>-SNAPSHOT`. The formula
+- A Java project's build installs a Maven snapshot, which a Jenkins job
+  (`regulad/jobs`) builds from the fork's `combo/<N>-<M>` branch, or from the
+  pull request's own branch when it carries only one. The job deploys it to
+  Nexus's `maven-snapshots` under the project's own coordinates, as
+  `<version>-pr<N>.pr<M>-SNAPSHOT`. The formula
   pins one snapshot, by its timestamped version and its hash, so a rebuild of
   the same pull requests is an ordinary upgrade of the same formula. Unlike
   `regulad/opentofu-registry`'s versions, such as
   `0.118.0-pr3204.pr3207.pr3209.1`, the name carries no build number: the
   snapshot's timestamp takes its place.
+- A project that homebrew-core builds from source is built from source here
+  too, as its homebrew-core formula builds it, from the fork's combo branch:
+  `codebook-lsp@0.4.1-pr154.project-relative` builds `regulad/codebook`'s
+  `combo/154-project-relative`. The formula pins the commit's tarball and its
+  hash, at the version of the fork's own release of that commit, which the
+  fork's orphan `ci` branch builds and publishes, and which the formula's
+  `livecheck` follows.
 - It is `keg_only :versioned_formula`, as Homebrew's own versioned formulae
   are, since its commands are the upstream formula's. `brew style` refuses
   `conflicts_with` in a versioned formula (`FormulaAudit/Conflicts`). Being
