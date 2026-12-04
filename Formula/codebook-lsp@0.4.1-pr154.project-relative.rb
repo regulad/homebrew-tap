@@ -3,8 +3,8 @@
 # ported onto Codebook's main, and on top of it `relative_to = "project"` for
 # them, which has no pull request yet. regulad/codebook's ci branch builds its
 # combo/154-project-relative branch and releases it, and this formula builds
-# the same commit from source, as homebrew-core's codebook-lsp does, with the
-# release's version (AGENTS.md).
+# the same commit from source with cargo, as homebrew-core's codebook-lsp
+# does, with the release's version (AGENTS.md).
 class CodebookLspAT041Pr154ProjectRelative < Formula
   desc "Code-aware spell checker language server, with blopker/codebook#154"
   homepage "https://github.com/regulad/codebook/tree/combo/154-project-relative"
@@ -26,12 +26,11 @@ class CodebookLspAT041Pr154ProjectRelative < Formula
 
   depends_on "rust" => :build
 
-  deny_network_access!
-
-  def fetch
-    system "cargo", "fetch", *std_cargo_fetch_args
-  end
-
+  # Unlike homebrew-core's codebook-lsp, no separate fetch phase
+  # (`def fetch` with `std_cargo_fetch_args`) and so no
+  # `deny_network_access!`: the Homebrew regulad/dotfiles pins for x86_64
+  # macOS 14 to 26 (6.0.20, its brew-tiers.toml), the Rosetta brew on Apple
+  # Silicon included, predates them, and failed here with a NameError.
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/codebook-lsp")
   end
