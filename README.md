@@ -20,11 +20,17 @@ NDI runtime for x86-64 or ARM64. Set `NDI_RUNTIME_DIR_V6` to
 `$(brew --prefix)/lib/ndi-runtime` for applications that load it dynamically.
 On macOS use Homebrew's `libndi` cask.
 
+On macOS, `obs-backgroundremoval`, `obs-composite-blur` and `obs-audio-monitor`
+install those OBS Studio plugins from their projects' own packages, as in
+`brew install --cask regulad/tap/obs-composite-blur`. Homebrew's own
+`obs-backgroundremoval` cask is disabled, and it has neither of the other two.
+DistroAV publishes its own tap: `distroav/tap/distroav`.
+
 `brew help`, `man brew` or check [Homebrew's documentation](https://docs.brew.sh).
 
 ## LLM usage
 
 <!--AI_USAGE_DISCLOSED-->
-Anthropic's Claude Code using the model Claude Opus 5.5 was used to accelerate
-the iteration of this project.
+Anthropic's Claude Code using the models Claude Opus 5.5 and Claude Sonnet 5.6
+was used to accelerate the iteration of this project.
 OpenAI Codex helped package the NDI runtime for Linux.
