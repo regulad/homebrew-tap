@@ -26,6 +26,10 @@ install those OBS Studio plugins from their projects' own packages, as in
 `obs-backgroundremoval` cask is disabled, and it has neither of the other two.
 DistroAV publishes its own tap: `distroav/tap/distroav`.
 
+On Linux, `obs-chronotv`, regulad's ChronoTV, puts its plugin in
+`~/.local/share/obs-studio/plugins`, for an OBS 33 that doesn't run from
+Flatpak.
+
 `brew help`, `man brew` or check [Homebrew's documentation](https://docs.brew.sh).
 
 ## LLM usage
