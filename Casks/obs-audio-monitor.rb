@@ -1,3 +1,8 @@
+# Don't submit this to homebrew-cask. OBS doesn't load plugins from the
+# system's Library, so the cask has to link its install into the user's, and
+# homebrew-cask doesn't take OBS plugin casks that work around that
+# (Homebrew/homebrew-cask#235792). The unsigned package also fails its
+# Gatekeeper check.
 cask "obs-audio-monitor" do
   version "0.10.1"
   sha256 "5d868be6985d0ce7dfbb77ba24ae8c006cb4b0ebc5326b7841efe972590a4f05"

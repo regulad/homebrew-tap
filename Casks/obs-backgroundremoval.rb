@@ -1,3 +1,7 @@
+# Don't submit this to homebrew-cask. OBS doesn't load plugins from the
+# system's Library, so the cask has to link its install into the user's, and
+# homebrew-cask disabled its own cask for this plugin rather than work around
+# that (Homebrew/homebrew-cask#235792).
 cask "obs-backgroundremoval" do
   version "2.1.0"
   sha256 "41c8f92a86d9ce3aaa97ed3a94e55d4d79c95f92e16551242c8fb87878881f79"

@@ -1,3 +1,8 @@
+# Don't submit this to homebrew-cask. OBS doesn't load plugins from the
+# system's Library, so the cask has to link its install into the user's, and
+# homebrew-cask doesn't take OBS plugin casks that work around that
+# (Homebrew/homebrew-cask#235792). The unsigned package also fails its
+# Gatekeeper check.
 cask "obs-composite-blur" do
   version "1.6.1"
   sha256 "8f9a9ed54a8718fd60888837518b8916cd391c65e0335cfff9bef9daa462c7a3"
