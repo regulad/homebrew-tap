@@ -20,10 +20,10 @@ NDI runtime for x86-64 or ARM64. Set `NDI_RUNTIME_DIR_V6` to
 `$(brew --prefix)/lib/ndi-runtime` for applications that load it dynamically.
 On macOS use Homebrew's `libndi` cask.
 
-On macOS, `obs-backgroundremoval`, `obs-composite-blur` and `obs-audio-monitor`
-install those OBS Studio plugins from their projects' own packages, as in
+On macOS, `obs-backgroundremoval`, `obs-composite-blur`, `obs-audio-monitor` and
+`obs-shaderfilter` install those OBS Studio plugins from their projects' own packages, as in
 `brew install --cask regulad/tap/obs-composite-blur`. Homebrew's own
-`obs-backgroundremoval` cask is disabled, and it has neither of the other two.
+`obs-backgroundremoval` cask is disabled, and it has none of the other three.
 DistroAV publishes its own tap: `distroav/tap/distroav`.
 
 On Linux, `obs-chronotv`, regulad's ChronoTV, puts its plugin in
