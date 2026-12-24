@@ -28,7 +28,8 @@ DistroAV publishes its own tap: `distroav/tap/distroav`.
 
 On Linux, `obs-chronotv`, regulad's ChronoTV, puts its plugin in
 `~/.local/share/obs-studio/plugins`, for an OBS 33 that doesn't run from
-Flatpak.
+Flatpak. `obs-shaderfilter` puts its plugin in `~/.config/obs-studio/plugins`,
+for an OBS 32 or 33 that doesn't run from Flatpak, on x86-64.
 
 `brew help`, `man brew` or check [Homebrew's documentation](https://docs.brew.sh).
 
