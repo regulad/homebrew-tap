@@ -57,3 +57,13 @@ holds.
   links this one.
 - Once upstream has released every pull request a versioned formula carries,
   the formula goes.
+
+## CI
+
+- The tap is tested and bottled on Linux and Apple silicon macOS only, as
+  Parker decided. Homebrew publishes no Intel macOS bottles for
+  [Rust](https://formulae.brew.sh/formula/rust) or
+  [ShellCheck](https://formulae.brew.sh/formula/shellcheck) (checked
+  December 29, 2026), so on `macos-15-intel` the style step alone took hours.
+- An Intel Mac gets no bottle and builds from source. A problem there is dealt
+  with when a user brings one.
