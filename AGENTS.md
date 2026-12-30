@@ -67,3 +67,11 @@ holds.
   December 29, 2026), so on `macos-15-intel` the style step alone took hours.
 - An Intel Mac gets no bottle and builds from source. A problem there is dealt
   with when a user brings one.
+- A formula's pull request is merged with its bottles by labeling it
+  `pr-pull`, which starts `publish.yml` on `pull_request_target`. GitHub blocks
+  that event in public repositories by default, so, as Parker chose, the
+  repository has a
+  [policy](https://github.com/regulad/homebrew-tap/settings/actions/rules/43875)
+  that allows it for that workflow alone, started by `regulad` alone. The
+  workflow loads the pull request's formula while holding a token that can push
+  to `main`, so label only what has been read.
