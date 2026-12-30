@@ -2,8 +2,8 @@
 class TerminalPolyfill < Formula
   desc "Carries out the OSC 52 copies and OSC 777 notifications a terminal lacks"
   homepage "https://github.com/regulad/terminal_polyfill"
-  url "https://github.com/regulad/terminal_polyfill/archive/refs/tags/v2026.12.1.tar.gz"
-  sha256 "d5a8f62072fa11a3b835dcfecae9044f4be07d1c8d27dbf8fcc50c95220b7212"
+  url "https://github.com/regulad/terminal_polyfill/archive/refs/tags/v2026.12.29.tar.gz"
+  sha256 "af091ebac18bc8f53924f5c5775b7b3dfea0292acf35fc51c19b2b0a602bf8b0"
   license "AGPL-3.0-or-later"
   head "https://github.com/regulad/terminal_polyfill.git", branch: "master"
 
