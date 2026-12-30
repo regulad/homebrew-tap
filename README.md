@@ -32,6 +32,10 @@ Flatpak. `obs-shaderfilter` puts its plugin in `~/.config/obs-studio/plugins`,
 for an OBS 32 or 33 that doesn't run from Flatpak, on x86-64. `obs-livesplit-one`
 puts LiveSplit One there too, on x86-64 and ARM64.
 
+`brew install regulad/tap/terminal_polyfill` builds regulad's
+[terminal_polyfill](https://github.com/regulad/terminal_polyfill), which gives a
+terminal the OSC 52 copies and OSC 777 notifications it lacks.
+
 `brew help`, `man brew` or check [Homebrew's documentation](https://docs.brew.sh).
 
 ## LLM usage
