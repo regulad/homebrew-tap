@@ -8,9 +8,9 @@ class TerminalPolyfill < Formula
   head "https://github.com/regulad/terminal_polyfill.git", branch: "master"
 
   bottle do
-    root_url "https://github.com/regulad/homebrew-tap/releases/download/terminal_polyfill-2026.12.1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "e4b2b8d377469d6b820e7619d42a35bdea7d654e238db350b2dc1c815fafa0fb"
-    sha256 cellar: :any,                 x86_64_linux: "ac73dc89a8337db1bdee2d99da8332335299ecf9e704d36acba05e6caa0115fb"
+    root_url "https://github.com/regulad/homebrew-tap/releases/download/terminal_polyfill-2026.12.29"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "01933a7378b2e281ee481f5a94b2f5537853fea8f7ed87d1fb902ad87a66ae3a"
+    sha256 cellar: :any,                 x86_64_linux: "059bb3ea1a08cde8909afe5b8381defca4559bb3a1ab77baa07a076bc3732b01"
   end
 
   depends_on "rust" => :build
